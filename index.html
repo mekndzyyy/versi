@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OUR LOVE WRAPPED 2025 💚</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #000;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        /* MAIN APP */
+        #app {
+            opacity: 1;
+        }
+
+        .slide-container {
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100vh;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 40px;
+            position: relative;
+            animation: slideIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Gradient backgrounds */
+        .slide:nth-child(1) { background: linear-gradient(135deg, #1DB954 0%, #191414 100%); }
+        .slide:nth-child(2) { background: linear-gradient(135deg, #1DB954 0%, #1ed760 50%, #191414 100%); }
+        .slide:nth-child(3) { background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%); }
+        .slide:nth-child(4) { background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%); }
+        .slide:nth-child(5) { background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%); }
+        .slide:nth-child(6) { background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%); }
+        .slide:nth-child(7) { background: linear-gradient(135deg, #ef4444 0%, #991b1b 100%); }
+        .slide:nth-child(8) { background: linear-gradient(135deg, #1DB954 0%, #059669 100%); }
+        .slide:nth-child(9) { background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); }
+        .slide:nth-child(10) { background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%); }
+        .slide:nth-child(11) { background: linear-gradient(135deg, #ec4899 0%, #f43f5e 100%); }
+        .slide:nth-child(12) { background: linear-gradient(135deg, #1DB954 0%, #191414 100%); }
+
+        .content {
+            max-width: 700px;
+            width: 100%;
+            text-align: center;
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            letter-spacing: -2px;
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 2.5rem;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            font-size: 1.6rem;
+            font-weight: 600;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        .names {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-top: 2rem;
+            color: #1DB954;
+        }
+
+        .caption {
+            font-size: 1.05rem;
+            font-style: italic;
+            opacity: 0.85;
+            margin-top: 2rem;
+            line-height: 1.7;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 20px 25px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Album cover */
+        .album-cover {
+            width: 300px;
+            height: 300px;
+            border-radius: 12px;
+            margin: 2rem auto;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.6);
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .album-cover:hover {
+            transform: scale(1.05) translateY(-5px);
+            box-shadow: 0 30px 80px rgba(29, 185, 84, 0.5);
+        }
+
+        .album-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .album-cover:hover img {
+            transform: scale(1.1);
+        }
+
+        .song-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .artist {
+            font-size: 1.3rem;
+            opacity: 0.7;
+            font-weight: 500;
+        }
+
+        /* Progress bar */
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.25);
+            border-radius: 3px;
+            margin-top: 1.5rem;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: #1DB954;
+            width: 0;
+            animation: progress 3s ease-in-out infinite;
+        }
+
+        @keyframes progress {
+            0% { width: 0; }
+            50% { width: 70%; }
+            100% { width: 0; }
+        }
+
+        /* YouTube embed */
+        .youtube-embed {
+            margin-top: 1.5rem;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        /* Cards */
+        .song-cards {
+            display: grid;
+            gap: 18px;
+            margin-top: 2rem;
+        }
+
+        .song-card {
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 18px;
+            text-align: left;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .song-card:hover {
+            background: rgba(255,255,255,0.18);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .song-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+        }
+
+        .song-card p {
+            font-size: 1rem;
+            font-style: italic;
+            opacity: 0.8;
+            line-height: 1.5;
+        }
+
+        /* Chat bubbles */
+        .chat-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 2rem;
+        }
+
+        .chat-bubble {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 18px 25px;
+            border-radius: 25px;
+            font-size: 1.15rem;
+            text-align: left;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .chat-bubble:hover {
+            background: rgba(255,255,255,0.22);
+            transform: translateX(5px);
+        }
+
+        /* Flower grid */
+        .flower-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-top: 2rem;
+        }
+
+        .flower-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 18px;
+            font-size: 2.2rem;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .flower-card:hover {
+            background: rgba(255,255,255,0.22);
+            transform: scale(1.05);
+        }
+
+        .flower-card p {
+            font-size: 1rem;
+            margin-top: 12px;
+            opacity: 0.9;
+        }
+
+        /* Stats */
+        .stats {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-top: 2rem;
+            width: 100%;
+        }
+
+        .stat-item {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 22px 28px;
+            border-radius: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .stat-item:hover {
+            background: rgba(255,255,255,0.22);
+            transform: translateY(-2px);
+        }
+
+        .stat-label {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #1DB954;
+        }
+
+        /* Checklist */
+        .checklist {
+            text-align: left;
+            margin-top: 1.5rem;
+        }
+
+        .checklist-item {
+            font-size: 1.15rem;
+            margin: 12px 0;
+            padding-left: 15px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .checklist-item:hover {
+            transform: translateX(8px);
+            color: #1DB954;
+        }
+
+        /* Top words */
+        .top-words {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+            margin-top: 2rem;
+        }
+
+        .word-item {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .word-item:hover {
+            transform: translateX(8px);
+        }
+
+        .word-rank {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #fff;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            width: 75px;
+            height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+        }
+
+        .word-text {
+            font-size: 1.9rem;
+            font-weight: 700;
+            flex: 1;
+        }
+
+        /* Final quote */
+        .final-quote {
+            font-size: 1.35rem;
+            line-height: 1.9;
+            margin: 2rem 0;
+            font-style: italic;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 35px;
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .thanks {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-top: 2.5rem;
+            color: #1DB954;
+        }
+
+        /* NAVIGATION CONTROLS */
+        .nav-controls {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 100;
+            align-items: center;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.3rem;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(1.1);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .nav-btn:disabled:hover {
+            transform: none;
+        }
+
+        /* PROGRESS INDICATOR */
+        .progress-indicator {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .progress-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .progress-dot.active {
+            width: 12px;
+            height: 12px;
+            background: #1DB954;
+        }
+
+        /* SLIDE NUMBER */
+        .slide-number {
+            position: fixed;
+            top: 40px;
+            right: 40px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            opacity: 0.6;
+            z-index: 100;
+        }
+
+        /* Mobile responsive */
+        /* VINYL RECORD ANIMATION */
+        .vinyl-container {
+            position: relative;
+            margin: 3rem auto;
+        }
+
+        .vinyl-record {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background: 
+                radial-gradient(circle at center, #000 0%, #000 20%, #1a1a1a 20%, #1a1a1a 21%, #000 21%, #000 40%, #1a1a1a 40%, #1a1a1a 41%, #000 41%, #000 60%, #1a1a1a 60%, #1a1a1a 61%, #000 61%),
+                conic-gradient(from 0deg, #1a1a1a 0deg, #000 10deg, #1a1a1a 20deg, #000 30deg, #1a1a1a 40deg, #000 50deg, #1a1a1a 60deg);
+            position: relative;
+            animation: spin 4s linear infinite;
+            box-shadow: 
+                0 0 0 3px #1a1a1a,
+                0 20px 60px rgba(0, 0, 0, 0.8),
+                inset 0 0 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .vinyl-record::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: 
+                radial-gradient(circle, #1DB954 0%, #1DB954 30%, #0d5c2a 100%);
+            box-shadow: 
+                0 0 20px rgba(29, 185, 84, 0.6),
+                inset 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .vinyl-record::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #000;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.8);
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .vinyl-label {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #fff;
+            text-align: center;
+            z-index: 2;
+            width: 60px;
+        }
+
+        .start-btn {
+            background: #1DB954;
+            color: #fff;
+            border: none;
+            padding: 18px 45px;
+            border-radius: 50px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(29, 185, 84, 0.3);
+            margin-top: 3rem;
+        }
+
+        .start-btn:hover {
+            background: #1ed760;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(29, 185, 84, 0.5);
+        }
+
+        .start-btn:active {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.8rem; }
+            h2 { font-size: 2rem; }
+            .subtitle { font-size: 1.3rem; }
+            .names { font-size: 1.7rem; }
+            .album-cover { width: 240px; height: 240px; }
+            .flower-grid { grid-template-columns: 1fr; }
+            .slide { padding: 40px 25px; }
+            .code-digit { width: 60px; height: 70px; font-size: 2rem; }
+            .nav-controls { bottom: 25px; }
+            .slide-number { top: 25px; right: 25px; font-size: 0.85rem; }
+            .word-rank { width: 60px; height: 60px; font-size: 2rem; }
+            .word-text { font-size: 1.5rem; }
+            .vinyl-record { width: 220px; height: 220px; }
+            .vinyl-record::before { width: 65px; height: 65px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- MAIN APP -->
+    <div id="app">
+        <div class="slide-number" id="slideNumber">1 / 12</div>
+        
+        <div class="slide-container">
+            <!-- SLIDE 1: OPENING WITH VINYL -->
+            <div class="slide active">
+                <div class="content">
+                    <h1>OUR LOVE WRAPPED 2025 💚</h1>
+                    <div class="subtitle">LDR Edition</div>
+                    <div class="vinyl-container">
+                        <div class="vinyl-record">
+                            <div class="vinyl-label">💚</div>
+                        </div>
+                    </div>
+                    <div class="names">Yiya & Ayi</div>
+                    <button class="start-btn" onclick="nextSlide()">Play Our Story 🎧</button>
+                </div>
+            </div>
+
+            <!-- SLIDE 2: NOW PLAYING -->
+            <div class="slide">
+                <div class="content">
+                    <h2>Now Playing 🎧</h2>
+                    <div class="album-cover">
+                        <img src="https://i.ytimg.com/vi/vBy7FaapGRo/maxresdefault.jpg" alt="Best Part">
+                    </div>
+                    <div class="song-title">Best Part</div>
+                    <div class="artist">Daniel Caesar ft. H.E.R.</div>
+                    <div class="progress-bar">
+                        <div class="progress"></div>
+                    </div>
+                    <div class="youtube-embed">
+                        <iframe 
+                            width="100%" 
+                            height="200" 
+                            src="https://www.youtube.com/embed/vBy7FaapGRo" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="caption">
+                        "Lagu pengantar tidur.<br>
+                        Suara yang paling sering nemenin sebelum tidur."
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 3: OTHER SONGS -->
+            <div class="slide">
+                <div class="content">
+                    <h2>Other Songs We Replayed 💿</h2>
+                    <div class="song-cards">
+                        <div class="song-card">
+                            <h3>🎵 LANY — YOU!</h3>
+                            <p>"Selalu cocok buat ngegambarin kamu."</p>
+                        </div>
+                        <div class="song-card">
+                            <h3>🎵 LANY — Alonica</h3>
+                            <p>"Tenang, nggak ribut, tapi dalem."</p>
+                        </div>
+                        <div class="song-card">
+                            <h3>🎵 Hindia</h3>
+                            <p>"Buat hari-hari capek."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 4: CHAT WRAPPED -->
+            <div class="slide">
+                <div class="content">
+                    <h2>Chat yang paling sering muncul 💬</h2>
+                    <div class="chat-list">
+                        <div class="chat-bubble">"aku keboboan"</div>
+                        <div class="chat-bubble">typo tengah malem</div>
+                        <div class="chat-bubble">"sampe kantor yaa"</div>
+                        <div class="chat-bubble">"ayapyu babytut"</div>
+                        <div class="chat-bubble">"kamu sayang aku gaa?"</div>
+                        <div class="chat-bubble">"mau matchaa ☹️"</div>
+                    </div>
+                    <div class="caption">
+                        "Kebanyakan dikirim pas ngantuk."
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 5: FLOWER WRAPPED -->
+            <div class="slide">
+                <div class="content">
+                    <h2>Flower Wrapped 2025 🌸</h2>
+                    <div class="flower-grid">
+                        <div class="flower-card">
+                            🌺
+                            <p>Lily — tulus</p>
+                        </div>
+                        <div class="flower-card">
+                            🌷
+                            <p>Thumbelina — lembut</p>
+                        </div>
+                        <div class="flower-card">
+                            🌼
+                            <p>Gerbera pink — ceria</p>
+                        </div>
+                        <div class="flower-card">
+                            🤍
+                            <p>Mawar putih — serius</p>
+                        </div>
+                        <div class="flower-card">
+                            💙
+                            <p>Hydrangea soft blue — tenang</p>
+                        </div>
+                        <div class="flower-card">
+                            💛
+                            <p>Gerbera yellow white — warm love</p>
+                        </div>
+                    </div>
+                    <div class="caption">
+                        "ur fav: gerbera"
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 6: CALLS WRAPPED -->
+            <div class="slide">
+                <div class="content">
+                    <h2>Teleponan Paling Sering ☎️</h2>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Mulai jam</span>
+                            <span class="stat-value">10 malem 🌙</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Nutup jam</span>
+                            <span class="stat-value">8 pagi ☀️</span>
+                        </div>
+                    </div>
+                    <div class="checklist">
+                        <div class="checklist-item">✔️ suara harus ada</div>
+                        <div class="checklist-item">✔️ dipelukin lewat telpon</div>
+                        <div class="checklist-item">✔️ kalo bobo: "st st st"</div>
+                        <div class="checklist-item">✔️ nggak boleh ilang</div>
+                    </div>
+                    <div class="caption">
+                        "Tidur paling nyenyak itu pas kamu masih di situ."
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 7: DRAMA MOMENTS -->
+            <div class="slide">
+                <div class="content">
+                    <h2>Berantem dikit 😭</h2>
+                    <div class="chat-list">
+                        <div class="chat-bubble">drama kirim paket & kado</div>
+                        <div class="chat-bubble">bandingin effort</div>
+                        <div class="chat-bubble">proposal salah print</div>
+                        <div class="chat-bubble">kena omel pake kata kasar</div>
+                    </div>
+                    <div class="caption">
+                        "Marahnya keras. Baikannya nempel."
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 8: EFFORT WRAPPED -->
+            <div class="slide">
+                <div class="content">
+                    <h2>Effort versi kita 💚</h2>
+                    <div class="song-cards">
+                        <div class="song-card">
+                            <h3>🎁 kado</h3>
+                            <p>Kadang telat, kadang surprise, tapi selalu ada</p>
+                        </div>
+                        <div class="song-card">
+                            <h3>📦 kiriman jauh</h3>
+                            <p>Nunggu seminggu tapi worth it banget</p>
+                        </div>
+                        <div class="song-card">
+                            <h3>🍔 gofoodin makanan</h3>
+                            <p>Pas lagi capek, tiba-tiba ada makanan dateng</p>
+                        </div>
+                        <div class="song-card">
+                            <h3>🤍 barang kecil tapi sensitif</h3>
+                            <p>Yang kecil-kecil tapi bikin nangis</p>
+                        </div>
+                    </div>
+                    <div class="caption">
+                        "Nggak selalu rapi. Tapi selalu diusahain."
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 9: HABITS -->
+            <div class="slide">
+                <div class="content">
+                    <h2>Hal kecil yang selalu ada 🌙</h2>
+                    <div class="checklist">
+                        <div class="checklist-item">💤 tidur bareng walau LDR</div>
+                        <div class="checklist-item">📱 chat sebelum sampe kantor</div>
+                        <div class="checklist-item">💭 nanya hal sepele</div>
+                        <div class="checklist-item">🥺 manja pas capek</div>
+                        <div class="checklist-item">😤 kesel tapi nggak pergi</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 10: RELATIONSHIP MOOD -->
+            <div class="slide">
+                <div class="content">
+                    <h2>Relationship Mood 📊</h2>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <span class="stat-label">
